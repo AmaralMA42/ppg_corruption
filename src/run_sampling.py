@@ -1,4 +1,5 @@
 import numpy as np
+from payoff_observables import mean_present
 import time
 from pathlib import Path
 from multiprocessing import Pool, cpu_count
@@ -106,7 +107,7 @@ def collect_batch_results(results):
         estrat_t,
         np.mean(estrat_t, axis=1),
         payavg_t,
-        np.mean(payavg_t, axis=1),
+        mean_present(payavg_t, axis=1),
         activity_t,
         np.mean(activity_t, axis=0),
         absorbed_at,
@@ -196,7 +197,7 @@ def main():
     # Media temporal apos a termalizacao.
 
     steady_state = np.mean(estrat_t[:, :, cfg.passos_media:], axis=2)
-    steady_payoff = np.mean(payavg_t[:, :, cfg.passos_media:], axis=2)
+    steady_payoff = mean_present(payavg_t[:, :, cfg.passos_media:], axis=2)
     time_analysis = {}
     if cfg.compute_time_analysis:
         time_analysis = analyze_strategy_timeseries(
