@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from payoff_observables import mean_present, sem_present
 
 STRATEGY_LABELS = ["C", "D", "P"]
 STRATEGY_LINE_COLORS = ["blue", "red", "green"]
@@ -429,6 +430,10 @@ def plota_media_com_erro(steady_state, cfg, tipo="estrategia"):
         sem = np.zeros_like(mean)
     else:
         sem = np.std(steady_state, axis=1, ddof=1) / np.sqrt(amostras)
+
+    if tipo == 'payoff':
+        mean = mean_present(steady_state, axis=1)
+        sem = sem_present(steady_state, axis=1)
 
     x = np.arange(3)
     fig = plt.figure(figsize=(6, 4))
