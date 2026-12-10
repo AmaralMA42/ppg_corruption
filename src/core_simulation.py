@@ -69,7 +69,8 @@ def calc_frac_and_payoff(estrategia, payoff, total_jog):
         count[e] += 1
     frac = count / total_jog
 
-    media = np.zeros(3)
+    # Missing strategy has no conditional payoff observation.
+    media = np.full(3, np.nan)
     for i in range(3):
         if count[i] > 0:
             media[i] = soma[i] / count[i]
