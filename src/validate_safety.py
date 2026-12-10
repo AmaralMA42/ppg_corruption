@@ -175,8 +175,11 @@ def check_fraction_invariants():
 
     if np.any(estrat_t < -ATOL) or np.any(estrat_t > 1.0 + ATOL):
         raise AssertionError("strategy fractions outside [0, 1]")
-    if not np.all(np.isfinite(payavg_t)):
-        raise AssertionError("non-finite payoff average")
+    present = estrat_t > 0
+    if not np.all(np.isfinite(payavg_t[present])):
+        raise AssertionError("non-finite payoff for present strategy")
+    if not np.all(np.isnan(payavg_t[~present])):
+        raise AssertionError("absent strategy must have NaN conditional payoff")
     if np.any(activity_t < -ATOL) or np.any(activity_t > 1.0 + ATOL):
         raise AssertionError("activity outside [0, 1]")
     if np.any(absorbed_at < 0) or np.any(absorbed_at > cfg.total_passos):
