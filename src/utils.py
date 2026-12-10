@@ -3,6 +3,7 @@ from dataclasses import asdict
 from datetime import datetime
 
 import numpy as np
+from payoff_observables import social_payoff
 
 def make_run_id():
     return datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
@@ -25,6 +26,12 @@ def save_npz_result(cfg, category, name, metadata=None, **arrays):
     metadata["created_at"] = run_id
     metadata["category"] = category
     metadata["filename"] = filename.name
+    if 'estrat_t' in payload and 'payavg_t' in payload:
+        presence = payload['estrat_t'] > 0
+        payload['payoff_presence_t'] = presence
+        payload['social_payoff_t'] = social_payoff(payload['estrat_t'], payload['payavg_t'])
+    metadata['conditional_payoff_absence'] = 'NaN; reductions exclude absent observations'
+    metadata['conditional_payoff_uncertainty'] = 'SEM requires at least two present replicas'
     payload["metadata"] = json.dumps(metadata, ensure_ascii=True)
 
     if getattr(cfg, "compress_output", False):

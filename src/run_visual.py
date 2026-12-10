@@ -2,6 +2,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from payoff_observables import mean_present
 from PIL import Image
 from scipy.ndimage import uniform_filter
 
@@ -200,7 +201,7 @@ def run_visual_simulation(cfg, output_dir=None):
         estrat_t,
         np.mean(estrat_t, axis=1),
         payavg_t,
-        np.mean(payavg_t, axis=1),
+        mean_present(payavg_t, axis=1),
         activity_t,
         np.mean(activity_t, axis=0),
         absorbed_at,

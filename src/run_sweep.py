@@ -2,6 +2,7 @@ import time
 from dataclasses import dataclass, replace
 
 import numpy as np
+from payoff_observables import mean_present, variance_present, sem_present
 
 from config import SimulationConfig
 from plotting import (
@@ -101,9 +102,9 @@ def sweep_1d(cfg, param_name, values, observable_fn, pool=None):
         traj_activity.append(activity_t[0, :])
 
         steady_strat = np.mean(estrat_t[:, :, cfg_v.passos_media:], axis=2)
-        steady_pay = np.mean(payavg_t[:, :, cfg_v.passos_media:], axis=2)
+        steady_pay = mean_present(payavg_t[:, :, cfg_v.passos_media:], axis=2)
         var_strat = temporal_variance(estrat_t, cfg_v.passos_media)
-        var_pay = temporal_variance(payavg_t, cfg_v.passos_media)
+        var_pay = variance_present(payavg_t[:, :, cfg_v.passos_media:], axis=2)
         scalar_analysis = None
         if cfg_v.compute_time_analysis:
             scalar_analysis = analyze_strategy_scalar_metrics(
@@ -138,8 +139,8 @@ def sweep_1d(cfg, param_name, values, observable_fn, pool=None):
             dominant_period_sems.append(scalar_analysis["dominant_period_sem"])
             peak_ratio_means.append(scalar_analysis["peak_ratio_mean"])
             peak_ratio_sems.append(scalar_analysis["peak_ratio_sem"])
-        varp_means.append(np.mean(var_pay, axis=1))
-        varp_sems.append(sem_across_samples(var_pay))
+        varp_means.append(mean_present(var_pay, axis=1))
+        varp_sems.append(sem_present(var_pay, axis=1))
 
     return (
         np.array(means),

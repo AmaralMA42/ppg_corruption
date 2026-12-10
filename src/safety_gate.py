@@ -7,6 +7,7 @@ from validate_safety import main as run_safety_checks
 
 CRITICAL_MODULES = [
     "config.py",
+    "payoff_observables.py",
     "core_simulation.py",
     "plotting.py",
     "run_sampling.py",
